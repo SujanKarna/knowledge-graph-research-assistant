@@ -1,0 +1,17 @@
+project:
+  name: kg-agent
+
+paths:
+  data: data
+  raw: data/raw
+  processed: data/processed
+  scripts: scripts
+  notebooks: notebooks
+  config: config
+
+files:
+  environment: environment.yml
+  paths: config/paths.yaml
+  raw_papers: data/raw/openalex_works.jsonl
+  collection_metadata: data/raw/collection_metadata.json
+  processed_papers: data/processed/papers.parquet

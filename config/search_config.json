@@ -1,0 +1,20 @@
+
+{
+  "publication_year": {
+    "from": 2015,
+    "to": 2026
+  },
+  "language": "en",
+  "open_access_only": true,
+  "per_page": 10,
+  "max_results_per_query": 10,
+  "search_queries": [
+    "knowledge graph",
+    "knowledge graph reasoning",
+    "knowledge graph embeddings",
+    "knowledge graph large language models",
+    "GraphRAG",
+    "knowledge graph AI agents",
+    "knowledge graph memory"
+  ]
+}
