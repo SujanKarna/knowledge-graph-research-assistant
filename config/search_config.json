@@ -1,13 +1,20 @@
 
 {
   "publication_year": {
-    "from": 2015,
+    "from": 2018,
     "to": 2026
   },
   "language": "en",
   "open_access_only": true,
-  "per_page": 10,
-  "max_results_per_query": 10,
+  "work_types": [
+    "article",
+    "conference-paper",
+    "preprint",
+    "review"
+  ],
+  "per_page": 100,
+  "max_results_per_query": 100,
+  "request_delay_seconds": 1.0,
   "search_queries": [
     "knowledge graph",
     "knowledge graph reasoning",
