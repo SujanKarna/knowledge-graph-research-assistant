@@ -2,16 +2,36 @@ project:
   name: kg-agent
 
 paths:
+  root: .
+  config: config
   data: data
   raw: data/raw
+  interim: data/interim
   processed: data/processed
   scripts: scripts
+  source: src/kg_agent
   notebooks: notebooks
-  config: config
+  tests: tests
+  logs: logs
 
 files:
   environment: environment.yml
+
   paths: config/paths.yaml
+  search_config: config/search_config.json
+  validation_config: config/validation_config.json
+
   raw_papers: data/raw/openalex_works.jsonl
   collection_metadata: data/raw/collection_metadata.json
+
+  validation_report: data/interim/validation_report.json
+  invalid_papers: data/interim/invalid_papers.jsonl
+
   processed_papers: data/processed/papers.parquet
+  processed_authors: data/processed/authors.parquet
+  processed_topics: data/processed/topics.parquet
+  processed_citations: data/processed/citations.parquet
+
+  relevance_config: config/relevance_config.json
+  assessed_papers: data/interim/assessed_papers.jsonl
+  relevance_report: data/interim/relevance_report.json

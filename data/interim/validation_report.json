@@ -1,0 +1,67 @@
+{
+  "project": "kg-agent",
+  "generated_at": "2026-12-08T17:05:34.169764+00:00",
+  "source_file": "D:\\knowledge-graph-research-assistant\\data\\raw\\openalex_works.jsonl",
+  "summary": {
+    "total_records_read": 663,
+    "malformed_json_records": 0,
+    "duplicate_records": 0,
+    "unique_records": 663,
+    "valid_records": 663,
+    "invalid_records": 0,
+    "valid_percentage": 100.0,
+    "invalid_percentage": 0.0
+  },
+  "publication_types": {
+    "conference-paper": 315,
+    "article": 201,
+    "preprint": 127,
+    "review": 20
+  },
+  "publication_years": {
+    "2018": 30,
+    "2019": 53,
+    "2020": 46,
+    "2021": 49,
+    "2022": 38,
+    "2023": 55,
+    "2024": 91,
+    "2025": 127,
+    "2026": 174
+  },
+  "languages": {
+    "en": 663
+  },
+  "missing_required_fields": {},
+  "abstract_quality": {
+    "available": 612,
+    "missing_or_unusable": 51,
+    "availability_percentage": 92.31,
+    "word_count": {
+      "average": 183.35,
+      "minimum": 8,
+      "maximum": 552
+    }
+  },
+  "metadata_availability": {
+    "records_with_authors": 663,
+    "records_without_authors": 0,
+    "authors_percentage": 100.0,
+    "records_with_topics": 663,
+    "records_without_topics": 0,
+    "topics_percentage": 100.0,
+    "records_with_doi": 630,
+    "records_without_doi": 33,
+    "doi_percentage": 95.02,
+    "records_with_open_access_metadata": 663,
+    "records_without_open_access_metadata": 0,
+    "open_access_metadata_percentage": 100.0
+  },
+  "validation_errors": {},
+  "validation_warnings": {
+    "Missing or unusable abstract": 51,
+    "Abstract contains fewer than 20 words": 2
+  },
+  "malformed_records": [],
+  "invalid_record_examples": []
+}

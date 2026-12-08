@@ -1,0 +1,97 @@
+
+{
+  "scoring": {
+    "title_weight": 3,
+    "abstract_weight": 1,
+    "minimum_label_score": 2,
+    "relevant_min_score": 3,
+    "review_min_score": 1,
+    "max_examples_per_decision": 10
+  },
+  "categories": {
+    "KG Fundamentals": [
+      "knowledge graph",
+      "knowledge graphs",
+      "knowledge graph construction",
+      "knowledge graph representation",
+      "ontology",
+      "ontologies",
+      "semantic web",
+      "entity linking",
+      "entity resolution",
+      "knowledge representation"
+    ],
+    "KG Reasoning": [
+      "knowledge graph reasoning",
+      "reasoning over knowledge graphs",
+      "logical reasoning",
+      "knowledge graph completion",
+      "knowledge graph inference",
+      "rule-based reasoning",
+      "multi-hop reasoning",
+      "link prediction"
+    ],
+    "KG Embeddings": [
+      "knowledge graph embedding",
+      "knowledge graph embeddings",
+      "transE",
+      "rotate",
+      "distmult",
+      "complex embedding",
+      "representation learning",
+      "graph embedding"
+    ],
+    "KG + LLM": [
+      "knowledge graph large language models",
+      "knowledge graph and large language models",
+      "large language models",
+      "llm",
+      "llms",
+      "language model grounding",
+      "knowledge-grounded generation",
+      "knowledge augmented generation",
+      "retrieval augmented generation"
+    ],
+    "GraphRAG": [
+      "graphrag",
+      "graph rag",
+      "graph-based retrieval",
+      "graph based retrieval",
+      "graph-based retrieval augmented generation",
+      "graph retrieval augmented generation",
+      "knowledge graph retrieval"
+    ],
+    "KG + AI Agents": [
+      "knowledge graph agents",
+      "knowledge graph agent",
+      "llm agents",
+      "ai agents",
+      "agent memory",
+      "knowledge graph memory",
+      "agentic rag",
+      "tool-using agents",
+      "knowledge graph for agents"
+    ],
+    "KG Applications": [
+      "knowledge graph healthcare",
+      "biomedical knowledge graph",
+      "medical knowledge graph",
+      "scientific knowledge graph",
+      "research knowledge graph",
+      "industrial knowledge graph",
+      "domain-specific knowledge graph",
+      "knowledge graph applications"
+    ]
+  },
+    "relevance_gate": {
+        "minimum_score": 1,
+        "terms": [
+            "knowledge graph",
+            "knowledge graphs",
+            "knowledge graph-based",
+            "knowledge graphs-based",
+            "graphrag",
+            "graph rag"
+        ]
+    }
+}

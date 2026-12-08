@@ -1,0 +1,29 @@
+
+{
+  "validation": {
+    "publication_year": {
+      "from": 2018,
+      "to": 2026
+    },
+    "allowed_types": [
+      "article",
+      "conference-paper",
+      "preprint",
+      "review"
+    ],
+    "required_fields": [
+      "id",
+      "title",
+      "publication_year",
+      "type"
+    ],
+    "check_abstract": true,
+    "check_authorships": true,
+    "check_topics": true,
+    "check_language": true,
+    "expected_language": "en",
+    "check_open_access": true,
+    "require_open_access": true,
+    "max_examples": 10
+  }
+}
