@@ -35,3 +35,6 @@ files:
   relevance_config: config/relevance_config.json
   assessed_papers: data/interim/assessed_papers.jsonl
   relevance_report: data/interim/relevance_report.json
+
+  processed_authorships: data/processed/authorships.parquet
+  processed_paper_topics: data/processed/paper_topics.parquet
