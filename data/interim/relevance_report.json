@@ -1,43 +1,43 @@
 {
-    "generated_at": "2026-12-08T17:16:35.816351+00:00",
+    "generated_at": "2026-12-12T14:30:23.115733+00:00",
     "method": "Configurable keyword-based classification",
-    "total_records": 663,
+    "total_records": 662,
     "malformed_records": 0,
     "decision_counts": {
-        "relevant": 633,
-        "not_relevant": 21,
-        "needs_review": 9
+        "relevant": 631,
+        "needs_review": 10,
+        "not_relevant": 21
     },
     "label_counts": {
-        "KG Fundamentals": 547,
+        "KG Fundamentals": 544,
         "KG Embeddings": 115,
         "KG Reasoning": 136,
-        "KG + LLM": 207,
+        "KG + LLM": 202,
         "KG Applications": 5,
-        "GraphRAG": 104,
+        "GraphRAG": 105,
         "KG + AI Agents": 26
     },
     "abstract_statistics": {
-        "available": 612,
+        "available": 611,
         "missing": 51,
-        "availability_percentage": 92.31,
-        "average_word_count": 183.35
+        "availability_percentage": 92.3,
+        "average_word_count": 182.99
     },
     "publication_year_distribution": {
-        "2018": 30,
-        "2019": 53,
+        "2018": 28,
+        "2019": 51,
         "2020": 46,
-        "2021": 49,
-        "2022": 38,
+        "2021": 48,
+        "2022": 42,
         "2023": 55,
-        "2024": 91,
-        "2025": 127,
+        "2024": 92,
+        "2025": 126,
         "2026": 174
     },
     "publication_type_distribution": {
-        "article": 201,
-        "conference-paper": 315,
-        "review": 20,
+        "article": 203,
+        "conference-paper": 310,
+        "review": 22,
         "preprint": 127
     },
     "examples": {
@@ -116,16 +116,6 @@
                 "score": 5
             },
             {
-                "id": "https://openalex.org/W2950275995",
-                "title": "Reinforcement Knowledge Graph Reasoning for Explainable Recommendation",
-                "year": 2019,
-                "labels": [
-                    "KG Fundamentals",
-                    "KG Reasoning"
-                ],
-                "score": 8
-            },
-            {
                 "id": "https://openalex.org/W2962850650",
                 "title": "SimplE Embedding for Link Prediction in Knowledge Graphs",
                 "year": 2018,
@@ -134,9 +124,25 @@
                     "KG Reasoning"
                 ],
                 "score": 9
+            },
+            {
+                "id": "https://openalex.org/W3203673500",
+                "title": "Wikibase as an Infrastructure for Knowledge Graphs: The EU Knowledge Graph",
+                "year": 2021,
+                "labels": [
+                    "KG Fundamentals"
+                ],
+                "score": 6
             }
         ],
         "needs_review": [
+            {
+                "id": "https://openalex.org/W4297183943",
+                "title": "Knowledge-graph-based explainable AI: A systematic review",
+                "year": 2022,
+                "labels": [],
+                "score": 1
+            },
             {
                 "id": "https://openalex.org/W4412056824",
                 "title": "Fostering Empathy and Enhancing Creativity in Human-AI Agent Dialogues",

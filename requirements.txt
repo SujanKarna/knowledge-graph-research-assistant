@@ -2,3 +2,4 @@
 python-dotenv
 pytest
 ruff
+neo4j
