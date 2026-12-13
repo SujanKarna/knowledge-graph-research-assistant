@@ -2,7 +2,7 @@
 import os
 
 from dotenv import load_dotenv
-from neo4j import GraphDatabase
+from neo4j import GraphDatabase  # pyright: ignore[reportMissingImports]
 
 load_dotenv(override=True)
 
