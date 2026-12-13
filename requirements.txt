@@ -5,3 +5,5 @@ ruff
 neo4j
 pandas
 pyarrow
+langgraph
+langchain
