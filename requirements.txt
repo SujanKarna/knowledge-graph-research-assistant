@@ -1,9 +1,28 @@
 
-python-dotenv
-pytest
-ruff
-neo4j
-pandas
-pyarrow
-langgraph
-langchain
+# ==========================================
+# Core dependencies
+# ==========================================
+
+python-dotenv==1.2.4
+neo4j==6.4.1
+pandas==3.1.0
+pyarrow==26.0.0
+numpy
+requests
+PyYAML
+tqdm
+
+# ==========================================
+# LLM and agent framework
+# ==========================================
+
+langgraph==1.3.3
+langchain==1.6.0
+langchain-google-genai==4.6.0
+
+# ==========================================
+# Development and testing
+# ==========================================
+
+pytest==9.2.0
+ruff==0.17.6
