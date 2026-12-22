@@ -4,7 +4,10 @@ from agent.graph import research_agent
 
 def test_research_agent():
 
-    question = "Find five research papers about GraphRAG."
+    #question = "Find five research papers about GraphRAG."
+    #question = "Retrieve the complete metadata for Retrieval-Augmented Generation with Graphs (GraphRAG). Include its authors, topics, labels, DOI and citation count."
+
+    question = "Find five papers related to Retrieval-Augmented Generation with Graphs (GraphRAG). Explain how each is related, using shared authors, topics, or citation connections."
 
     print("\n" + "=" * 70)
     print("OPENALEX KNOWLEDGE GRAPH RESEARCH ASSISTANT")

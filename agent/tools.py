@@ -1,4 +1,4 @@
-
+import json
 from langchain.tools import tool
 
 from graph.queries import (
@@ -40,7 +40,7 @@ def search_research_papers(
 
 
 @tool
-def retrieve_paper_details(openalex_id: str) -> dict:
+def retrieve_paper_details(openalex_id: str) -> str:
     """
     Retrieve detailed information about a specific research paper.
 
@@ -51,10 +51,11 @@ def retrieve_paper_details(openalex_id: str) -> dict:
     result = get_paper_details(openalex_id)
 
     if result is None:
-        return {"error": "Paper not found in the knowledge graph."}
+        return json.dumps({
+            "error": "Paper not found in the knowledge graph."
+        })
 
-    return result
-
+    return json.dumps(result, indent=2, ensure_ascii=False, default=str)
 
 @tool
 def explore_related_papers(

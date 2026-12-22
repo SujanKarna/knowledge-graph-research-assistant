@@ -39,6 +39,12 @@ Instructions:
 - Present paper titles, publication years, and available
   identifiers when relevant.
 - Keep answers clear, structured, and academically useful.
+- Only describe paper contributions when supported by
+  retrieved metadata or abstracts.
+- Never invent or modify OpenAlex IDs, DOIs, citation
+  counts, publication years, or paper titles.
+- Clearly distinguish retrieved metadata from your own
+  interpretation.
 """
 
 

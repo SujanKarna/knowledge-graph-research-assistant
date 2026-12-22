@@ -2,25 +2,26 @@
 import os
 
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 
 from agent.tools import research_tools
 
 load_dotenv(override=True)
 
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
 
-if not GOOGLE_API_KEY:
-    raise ValueError("GOOGLE_API_KEY is missing from .env")
+if not GROQ_API_KEY:
+    raise ValueError("GROQ_API_KEY is missing from .env")
 
-
-llm = ChatGoogleGenerativeAI(
-    model=GEMINI_MODEL,
-    google_api_key=GOOGLE_API_KEY,
-    max_output_tokens=1024,
+llm = ChatGroq(
+    model=LLM_MODEL,
+    api_key=GROQ_API_KEY,
+    temperature=0,
+    max_tokens=512,
+    timeout=60,
     max_retries=2
 )
 
-# Bind our research tools to Gemini.
+# Bind research tools to the model.
 llm_with_tools = llm.bind_tools(research_tools)

@@ -237,7 +237,7 @@ def find_related_papers(openalex_id, limit=10):
 
     Parameters:
         openalex_id: OpenAlex ID of the source paper.
-        limit: Maximum results retrieved for each relationship type.
+        limit: Maximum number of unique related papers returned.
 
     Returns:
         A list of related papers with their connection evidence.
@@ -350,9 +350,14 @@ def find_related_papers(openalex_id, limit=10):
 
     return sorted(
         related_papers.values(),
-        key=lambda paper: paper["cited_by_count"] or 0,
+        key=lambda paper: (
+            len(paper["relationship_types"]),
+            len(paper["shared_authors"]),
+            len(paper["shared_topics"]),
+            paper["cited_by_count"] or 0
+        ),
         reverse=True
-    )
+    )[:limit]
 
 
 

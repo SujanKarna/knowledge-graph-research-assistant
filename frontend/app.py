@@ -1,7 +1,10 @@
 
 import streamlit as st
 import textwrap
+
 from graph.queries import get_dataset_statistics
+from langchain.messages import HumanMessage
+from agent.graph import research_agent
 
 # =========================================================
 # 1. PAGE CONFIGURATION
@@ -28,6 +31,9 @@ if "selected_task" not in st.session_state:
 def open_workspace(task):
     st.session_state.selected_task = task
     st.session_state.nav_page = "Research Workspace"
+
+if "agent_messages" not in st.session_state:
+    st.session_state.agent_messages = []
 
 
 # =========================================================
@@ -792,12 +798,32 @@ elif st.session_state.nav_page == "Research Workspace":
 
             if submitted:
                 if user_input.strip():
-                    st.info(
-                        "Your research query is ready for "
-                        "LangGraph integration."
+
+                    # Add the user's question to conversation history.
+                    st.session_state.agent_messages.append(
+                        HumanMessage(content=user_input.strip())
                     )
-                else:
-                    st.warning("Please enter a research question.")
+
+                    try:
+                        with st.spinner("Research assistant is thinking..."):
+
+                            # Invoke the LangGraph research agent.
+                            response = research_agent.invoke({
+                                "messages": st.session_state.agent_messages
+                            })
+
+                            # Preserve the complete conversation, including tool calls.
+                            st.session_state.agent_messages = response["messages"]
+
+                    except Exception as error:
+
+                        # Remove the unanswered user message.
+                        st.session_state.agent_messages.pop()
+
+                        st.error(f"Unable to process your query: {error}")
+
+            else:
+                st.warning("Please enter a research question.")
 
 
     render_html("""
