@@ -27,10 +27,9 @@ import time
 
 from collections import defaultdict
 from datetime import datetime, timezone
-from pathlib import Path
 
 import requests
-import yaml
+from config.paths import CONFIG, PROJECT_ROOT, resolve_path
 
 from dotenv import load_dotenv
 from requests.adapters import HTTPAdapter
@@ -40,53 +39,14 @@ from urllib3.util.retry import Retry
 # ==================================================
 # 1. PROJECT CONFIGURATION
 # ==================================================
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-# Bootstrap path: required to locate paths.yaml initially.
-PATHS_CONFIG_FILE = PROJECT_ROOT / "config" / "paths.yaml"
-
-if not PATHS_CONFIG_FILE.exists():
-    raise FileNotFoundError(
-        f"Paths configuration not found: {PATHS_CONFIG_FILE}"
-    )
-
-with open(PATHS_CONFIG_FILE, "r", encoding="utf-8") as file:
-    PATH_CONFIG = yaml.safe_load(file) or {}
-
-PROJECT_NAME = PATH_CONFIG.get("project", {}).get(
-    "name", "kg-agent"
-)
-
-CONFIG_DIR = PROJECT_ROOT / PATH_CONFIG["paths"]["config"]
-
-SEARCH_CONFIG_FILE = CONFIG_DIR / "search_config.json"
-
-if not SEARCH_CONFIG_FILE.exists():
-    raise FileNotFoundError(
-        f"Search configuration not found: {SEARCH_CONFIG_FILE}"
-    )
+PROJECT_NAME = CONFIG.get("project_name", "kg-agent")
+PATH_CONFIG = CONFIG["paths"]
+RAW_DATA_PATH = resolve_path("raw_papers")
+METADATA_PATH = resolve_path("collection_metadata")
+SEARCH_CONFIG_FILE = resolve_path("search_config")
 
 with open(SEARCH_CONFIG_FILE, "r", encoding="utf-8") as file:
     SEARCH_CONFIG = json.load(file)
-
-
-def resolve_project_path(relative_path):
-    """Resolve a configured path relative to the project root."""
-    return PROJECT_ROOT / relative_path
-
-
-# Output paths are read from paths.yaml.
-RAW_DATA_PATH = resolve_project_path(
-    PATH_CONFIG["files"]["raw_papers"]
-)
-
-METADATA_PATH = resolve_project_path(
-    PATH_CONFIG["files"]["collection_metadata"]
-)
-
-RAW_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
-METADATA_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 
 # ==================================================
@@ -294,19 +254,6 @@ def validate_config():
         raise ValueError(
             "work_types contains duplicate values."
         )
-
-    # Validate output paths.
-    required_files = [
-        "raw_papers",
-        "collection_metadata",
-    ]
-
-    for key in required_files:
-        if not PATH_CONFIG.get("files", {}).get(key):
-            raise ValueError(
-                f"Missing '{key}' in paths.yaml."
-            )
-
 
 # ==================================================
 # 6. BUILD OPENALEX FILTERS

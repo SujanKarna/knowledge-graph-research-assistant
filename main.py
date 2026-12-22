@@ -3,40 +3,18 @@ import argparse
 import logging
 import subprocess
 import sys
-from pathlib import Path
-
-import yaml
-
-
-# --------------------------------------------------
-# 1. Project configuration
-# --------------------------------------------------
-
-PROJECT_ROOT = Path(__file__).resolve().parent
-
-PATH_CONFIG_FILE = PROJECT_ROOT / "config" / "paths.yaml"
-
-with PATH_CONFIG_FILE.open("r", encoding="utf-8") as file:
-    PATH_CONFIG = yaml.safe_load(file)
-
-PROJECT_FILES = PATH_CONFIG["files"]
-
-
-def resolve_path(key):
-    """Resolve a file path from paths.yaml."""
-    return PROJECT_ROOT / PROJECT_FILES[key]
+from config.paths import resolve_path, PROJECT_ROOT
 
 
 # --------------------------------------------------
 # 2. Pipeline stages
 # --------------------------------------------------
 
-# Change the downloader filename here if necessary.
-DOWNLOAD_SCRIPT = PROJECT_ROOT / "scripts" / "download_openalex.py"
+DOWNLOAD_SCRIPT = resolve_path("download_script")
 
-VALIDATION_SCRIPT = PROJECT_ROOT / "scripts" / "validate_openalex.py"
+VALIDATION_SCRIPT = resolve_path("validation_script")
 
-RELEVANCE_SCRIPT = PROJECT_ROOT / "scripts" / "assess_relevance.py"
+RELEVANCE_SCRIPT = resolve_path("relevance_script")
 
 
 # --------------------------------------------------

@@ -1,13 +1,13 @@
 {
   "project": "kg-agent",
-  "generated_at": "2026-12-12T14:30:21.306490+00:00",
+  "generated_at": "2026-12-20T13:24:45.474238+00:00",
   "source_file": "D:\\knowledge-graph-research-assistant\\data\\raw\\openalex_works.jsonl",
   "summary": {
-    "total_records_read": 662,
+    "total_records_read": 664,
     "malformed_json_records": 0,
     "duplicate_records": 0,
-    "unique_records": 662,
-    "valid_records": 662,
+    "unique_records": 664,
+    "valid_records": 664,
     "invalid_records": 0,
     "valid_percentage": 100.0,
     "invalid_percentage": 0.0
@@ -15,51 +15,51 @@
   "publication_types": {
     "conference-paper": 310,
     "article": 203,
-    "preprint": 127,
-    "review": 22
+    "preprint": 130,
+    "review": 21
   },
   "publication_years": {
     "2018": 28,
-    "2019": 51,
-    "2020": 46,
+    "2019": 50,
+    "2020": 47,
     "2021": 48,
-    "2022": 42,
-    "2023": 55,
+    "2022": 41,
+    "2023": 54,
     "2024": 92,
-    "2025": 126,
-    "2026": 174
+    "2025": 125,
+    "2026": 179
   },
   "languages": {
-    "en": 662
+    "en": 664
   },
   "missing_required_fields": {},
   "abstract_quality": {
-    "available": 611,
-    "missing_or_unusable": 51,
-    "availability_percentage": 92.3,
+    "available": 612,
+    "missing_or_unusable": 52,
+    "availability_percentage": 92.17,
     "word_count": {
-      "average": 182.99,
+      "average": 183.34,
       "minimum": 8,
       "maximum": 552
     }
   },
   "metadata_availability": {
-    "records_with_authors": 662,
+    "records_with_authors": 664,
     "records_without_authors": 0,
     "authors_percentage": 100.0,
-    "records_with_topics": 662,
+    "records_with_topics": 664,
     "records_without_topics": 0,
     "topics_percentage": 100.0,
-    "records_with_doi": 632,
-    "records_without_doi": 30,
-    "doi_percentage": 95.47,
-    "records_with_open_access_metadata": 662,
+    "records_with_doi": 636,
+    "records_without_doi": 28,
+    "doi_percentage": 95.78,
+    "records_with_open_access_metadata": 664,
     "records_without_open_access_metadata": 0,
     "open_access_metadata_percentage": 100.0
   },
   "validation_errors": {},
   "validation_warnings": {
-    "Missing or unusable abstract": 51,
+    "Missing or unusable abstract": 52,
     "Abstract contains fewer than 20 words": 2
   },
   "malformed_records": [],

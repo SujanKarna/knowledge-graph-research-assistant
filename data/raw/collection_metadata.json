@@ -3,7 +3,7 @@
     "source": "OpenAlex",
     "api_endpoint": "https://api.openalex.org/works",
     "collection_status": "completed",
-    "retrieved_at_utc": "2026-12-12T14:30:20.846490+00:00",
+    "retrieved_at_utc": "2026-12-20T12:43:22.848769+00:00",
     "publication_year": {
         "from": 2018,
         "to": 2026
@@ -59,13 +59,13 @@
         }
     },
     "total_records_retrieved_before_deduplication": 700,
-    "unique_papers_collected": 662,
-    "duplicate_records_removed": 38,
+    "unique_papers_collected": 664,
+    "duplicate_records_removed": 36,
     "publication_type_distribution": {
         "article": 203,
         "conference-paper": 310,
-        "review": 22,
-        "preprint": 127
+        "review": 21,
+        "preprint": 130
     },
     "output_file": "data\\raw\\openalex_works.jsonl"
 }

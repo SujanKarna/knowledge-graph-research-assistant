@@ -353,3 +353,54 @@ def find_related_papers(openalex_id, limit=10):
         key=lambda paper: paper["cited_by_count"] or 0,
         reverse=True
     )
+
+
+
+def get_dataset_statistics():
+    """
+    Retrieve dataset statistics from the Neo4j knowledge graph.
+    """
+
+    query = """
+    CALL (){
+        MATCH (p:Paper)
+        RETURN
+            count(p) AS paper_count,
+            min(p.publication_year) AS first_year,
+            max(p.publication_year) AS last_year
+    }
+
+    CALL (){
+        MATCH (a:Author)
+        RETURN count(a) AS author_count
+    }
+
+    CALL (){
+        MATCH (t:Topic)
+        RETURN count(t) AS topic_count
+    }
+
+    RETURN
+        paper_count,
+        first_year,
+        last_year,
+        author_count,
+        topic_count
+    """
+
+    driver = get_driver()
+
+    with driver.session(database=NEO4J_DATABASE) as session:
+
+        result = session.run(query).single()
+
+        if result is None:
+            return {
+                "paper_count": 0,
+                "first_year": None,
+                "last_year": None,
+                "author_count": 0,
+                "topic_count": 0,
+            }
+
+        return dict(result)

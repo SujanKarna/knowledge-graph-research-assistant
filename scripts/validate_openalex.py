@@ -5,29 +5,12 @@ import re
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-
-import yaml
+from config.paths import resolve_path, PROJECT_ROOT, CONFIG
 
 
 # ==================================================
 # 1. PROJECT CONFIGURATION
 # ==================================================
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-PATH_CONFIG_FILE = PROJECT_ROOT / "config" / "paths.yaml"
-
-with PATH_CONFIG_FILE.open("r", encoding="utf-8") as file:
-    PATH_CONFIG = yaml.safe_load(file)
-
-PROJECT_PATHS = PATH_CONFIG["paths"]
-PROJECT_FILES = PATH_CONFIG["files"]
-
-
-def resolve_path(path_key):
-    """Resolve a file path from paths.yaml."""
-    return PROJECT_ROOT / PROJECT_FILES[path_key]
-
 
 RAW_FILE = resolve_path("raw_papers")
 VALIDATION_CONFIG_FILE = resolve_path("validation_config")
@@ -325,7 +308,7 @@ def load_papers():
 # 7. VALIDATE COMPLETE DATASET
 # ==================================================
 
-def validate_dataset(papers, malformed_records, config):
+def validate_dataset(papers, config):
 
     seen_ids = set()
 
@@ -531,7 +514,7 @@ def generate_report(
 
     report = {
 
-        "project": PATH_CONFIG["project"]["name"],
+        "project": CONFIG["project"]["name"],
 
         "generated_at": datetime.now(
             timezone.utc
@@ -755,7 +738,6 @@ def main():
 
     results = validate_dataset(
         papers,
-        malformed_records,
         config
     )
 
