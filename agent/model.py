@@ -18,7 +18,7 @@ llm = ChatGroq(
     model=LLM_MODEL,
     api_key=GROQ_API_KEY,
     temperature=0,
-    max_tokens=512,
+    max_tokens=1024,
     timeout=60,
     max_retries=2
 )

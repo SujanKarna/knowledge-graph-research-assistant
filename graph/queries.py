@@ -353,6 +353,7 @@ def find_related_papers(openalex_id, limit=10):
         key=lambda paper: (
             len(paper["relationship_types"]),
             len(paper["shared_authors"]),
+            "citations" in paper["relationship_types"],
             len(paper["shared_topics"]),
             paper["cited_by_count"] or 0
         ),

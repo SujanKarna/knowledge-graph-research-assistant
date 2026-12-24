@@ -3,7 +3,11 @@ import streamlit as st
 import textwrap
 
 from graph.queries import get_dataset_statistics
-from langchain.messages import HumanMessage
+from langchain.messages import (
+    HumanMessage,
+    AIMessage,
+    ToolMessage
+)
 from agent.graph import research_agent
 
 # =========================================================
@@ -753,6 +757,10 @@ elif st.session_state.nav_page == "Research Workspace":
     </div>
     """)
 
+    # -----------------------------------------------------
+    # 7.1 RESEARCH CAPABILITIES
+    # -----------------------------------------------------
+
     with st.container(border=True):
 
         st.markdown("### What can I help you research?")
@@ -777,63 +785,149 @@ elif st.session_state.nav_page == "Research Workspace":
                 "Discover papers connected through authors, topics, and citations."
             )
 
-        st.divider()
+    # -----------------------------------------------------
+    # 7.2 CONVERSATION HISTORY
+    # -----------------------------------------------------
 
-        with st.form("research_query_form"):
+    if st.session_state.agent_messages:
 
-            user_input = st.text_area(
-                "Your research question",
-                placeholder=(
-                    "e.g. Find recent papers about GraphRAG, "
-                    "explain a particular paper, or find papers "
-                    "related to a given publication..."
-                ),
-                height=110
-            )
+        st.markdown("### Research Conversation")
 
-            submitted = st.form_submit_button(
-                "Ask Research Assistant",
-                use_container_width=True
-            )
+        for message in st.session_state.agent_messages:
 
-            if submitted:
-                if user_input.strip():
+            # User messages
+            if isinstance(message, HumanMessage):
 
-                    # Add the user's question to conversation history.
-                    st.session_state.agent_messages.append(
-                        HumanMessage(content=user_input.strip())
-                    )
+                with st.chat_message("user"):
+                    st.markdown(message.content)
 
-                    try:
-                        with st.spinner("Research assistant is thinking..."):
+            # Assistant messages
+            elif isinstance(message, AIMessage):
 
-                            # Invoke the LangGraph research agent.
-                            response = research_agent.invoke({
-                                "messages": st.session_state.agent_messages
-                            })
+                # Display actual assistant response.
+                if message.content:
 
-                            # Preserve the complete conversation, including tool calls.
-                            st.session_state.agent_messages = response["messages"]
+                    with st.chat_message("assistant"):
+                        st.markdown(message.content)
 
-                    except Exception as error:
+                # Display agent tool calls.
+                if message.tool_calls:
 
-                        # Remove the unanswered user message.
-                        st.session_state.agent_messages.pop()
+                    with st.expander(
+                        "🔧 Knowledge Graph execution",
+                        expanded=False
+                    ):
 
-                        st.error(f"Unable to process your query: {error}")
+                        for tool_call in message.tool_calls:
 
-            else:
+                            st.markdown(
+                                f"**Tool:** `{tool_call['name']}`"
+                            )
+
+                            st.markdown("Arguments:")
+                            st.json(tool_call["args"])
+
+            # Display tool execution results.
+            elif isinstance(message, ToolMessage):
+
+                with st.expander(
+                    f"📊 Tool result: {message.name or 'Research tool'}",
+                    expanded=False
+                ):
+
+                    st.write(message.content)
+
+    # -----------------------------------------------------
+    # 7.3 USER INPUT
+    # -----------------------------------------------------
+
+    st.divider()
+
+    with st.form("research_query_form", clear_on_submit=True):
+
+        user_input = st.text_area(
+            "Your research question",
+            placeholder=(
+                "e.g. Find recent papers about GraphRAG, "
+                "explain a particular paper, or find papers "
+                "related to a given publication..."
+            ),
+            height=110
+        )
+
+        submitted = st.form_submit_button(
+            "Ask Research Assistant",
+            use_container_width=True
+        )
+
+        if submitted:
+
+            if not user_input.strip():
+
                 st.warning("Please enter a research question.")
 
+            else:
+
+                # Add the user's question to conversation history.
+                st.session_state.agent_messages.append(
+                    HumanMessage(content=user_input.strip())
+                )
+
+                try:
+
+                    with st.spinner(
+                        "Research assistant is exploring the knowledge graph..."
+                    ):
+
+                        # Invoke the LangGraph research agent.
+                        response = research_agent.invoke({
+                            "messages": st.session_state.agent_messages
+                        })
+
+                        # Preserve the complete conversation,
+                        # including AI tool calls and tool results.
+                        st.session_state.agent_messages = (
+                            response["messages"]
+                        )
+
+                    # Refresh the page to display the new conversation.
+                    st.rerun()
+
+                except Exception as error:
+
+                    # Remove the unanswered user message.
+                    st.session_state.agent_messages.pop()
+
+                    st.error(
+                        f"Unable to process your query: {error}"
+                    )
+
+    # -----------------------------------------------------
+    # 7.4 WORKSPACE INFORMATION
+    # -----------------------------------------------------
 
     render_html("""
     <div class="workspace-note">
-        ✦ &nbsp; Your selected research task will be handled by
-        the Knowledge Graph-based research assistant.
+        ✦ &nbsp; Your research assistant uses a Knowledge Graph
+        to retrieve structured information and ground its responses
+        in relationships between academic publications.
     </div>
     """)
 
+    # -----------------------------------------------------
+    # 7.5 CLEAR CONVERSATION
+    # -----------------------------------------------------
 
+    if st.session_state.agent_messages:
+
+        if st.button(
+            "Clear conversation",
+            key="clear_research_conversation",
+            type="secondary"
+        ):
+
+            st.session_state.agent_messages = []
+            st.rerun()
 
 # =========================================================
 # 8. FOOTER
